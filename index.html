@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Personal · Creative Home</title>
+  <style>
+    /* ----- Minimal reset + variable system (dark/light) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Light theme (default) */
+      --bg: #f9fafc;
+      --surface: #ffffff;
+      --text: #1e1e2f;
+      --text-secondary: #4a4e69;
+      --border: #e2e6f0;
+      --accent: #6c5ce7;
+      --accent-soft: #ede9fe;
+      --shadow: rgba(0, 0, 0, 0.03) 0 8px 20px;
+      --card-radius: 32px;
+    }
+
+    /* Dark theme variables — triggered by body.dark */
+    body.dark {
+      --bg: #0f0f1a;
+      --surface: #1a1a2c;
+      --text: #efeff5;
+      --text-secondary: #a8b0cc;
+      --border: #2e2e44;
+      --accent: #a79bff;
+      --accent-soft: #2a2440;
+      --shadow: rgba(0, 0, 0, 0.5) 0 12px 28px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      transition: background-color 0.25s ease, color 0.2s ease;
+    }
+
+    /* Main card container — responsive and lightweight */
+    .card {
+      background: var(--surface);
+      max-width: 700px;
+      width: 100%;
+      border-radius: var(--card-radius);
+      padding: 2rem 1.8rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    /* Header: avatar + greeting + controls (theme & language) */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .avatar-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      background: var(--accent-soft);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--accent);
+      transition: background 0.2s ease;
+      transform: rotate(0deg);
+      transition: transform 0.2s ease;
+    }
+
+    .avatar:hover {
+      transform: rotate(8deg) scale(1.02);
+    }
+
+    .greeting h1 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 0.2rem;
+    }
+
+    .greeting .tagline {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .tagline span {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    /* Controls group: theme toggle + language switch */
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    /* Theme toggle button */
+    .theme-toggle {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.8rem;
+      color: var(--text);
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      transform: scale(0.96);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.92);
+    }
+
+    /* Language switch button */
+    .lang-toggle {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 0.5rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .lang-toggle:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: scale(0.96);
+    }
+
+    .lang-toggle:active {
+      transform: scale(0.92);
+    }
+
+    /* Creative block: text and badges */
+    .creative-block {
+      margin: 2.2rem 0 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .quote {
+      font-size: 1.2rem;
+      font-weight: 450;
+      color: var(--text);
+      padding-left: 1rem;
+      border-left: 4px solid var(--accent);
+      line-height: 1.4;
+      font-style: italic;
+      letter-spacing: -0.01em;
+    }
+
+    .quote small {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 0.4rem;
+      font-style: normal;
+      letter-spacing: 0.3px;
+    }
+
+    /* Badges */
+    .badge-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: all 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .badge:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    /* Links and action buttons */
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0 1rem;
+    }
+
+    .link-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.7rem 1.3rem;
+      border-radius: 60px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+      flex: 0 1 auto;
+    }
+
+    .link-item:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .link-item .emoji {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--border);
+    }
+
+    .footer a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Small screen adjustments (iPhone SE 375px, etc.) */
+    @media (max-width: 480px) {
+      .card {
+        padding: 1.5rem 1.2rem;
+        border-radius: 28px;
+      }
+
+      .header {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .avatar {
+        width: 48px;
+        height: 48px;
+        font-size: 1.8rem;
+      }
+
+      .greeting h1 {
+        font-size: 1.4rem;
+      }
+
+      .theme-toggle {
+        width: 46px;
+        height: 46px;
+        font-size: 1.5rem;
+      }
+
+      .lang-toggle {
+        padding: 0.4rem 0.7rem;
+        font-size: 0.8rem;
+      }
+
+      .quote {
+        font-size: 1rem;
+        padding-left: 0.8rem;
+      }
+
+      .link-item {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+      }
+
+      .badge {
+        font-size: 0.75rem;
+        padding: 0.35rem 0.8rem;
+      }
+    }
+
+    /* Ensure readability on very small screens (320px) */
+    @media (max-width: 320px) {
+      .greeting h1 {
+        font-size: 1.2rem;
+      }
+
+      .avatar-group {
+        gap: 0.6rem;
+      }
+
+      .card {
+        padding: 1.2rem 0.9rem;
+      }
+
+      .controls {
+        gap: 0.4rem;
+      }
+    }
+
+    /* Screen reader only utility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+  </style>
+</head>
+<body class="dark"> <!-- Default: dark theme, English -->
+  <main class="card">
+    <!-- Header: avatar + name + controls -->
+    <div class="header">
+      <div class="avatar-group">
+        <div class="avatar" aria-hidden="true">✨</div>
+        <div class="greeting">
+          <h1 id="nameHeading">Matt</h1>
+          <div class="tagline">
+            <span>🌱</span> <span id="taglineText">Creative Developer · Digital Garden</span>
+          </div>
+        </div>
+      </div>
+      <!-- Controls: theme toggle + language toggle -->
+      <div class="controls">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+        <button class="lang-toggle" id="langToggle" aria-label="Switch language" title="Switch language">
+          <span id="langLabel">中文</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Creative area: quote and badges -->
+    <div class="creative-block">
+      <div class="quote" id="quoteText">
+        “Writing poetry with code, planting flowers in pixels.”
+        <small id="quoteSource">— My digital garden</small>
+      </div>
+      <div class="badge-grid" id="badgeGrid">
+        <span class="badge" data-i18n="badge1">⚡ Minimalism</span>
+        <span class="badge" data-i18n="badge2">🎨 Interaction</span>
+        <span class="badge" data-i18n="badge3">🌿 Open Source</span>
+        <span class="badge" data-i18n="badge4">📷 Photography</span>
+        <span class="badge" data-i18n="badge5">☕ Coffee</span>
+      </div>
+    </div>
+
+    <!-- Links: replace with your own URLs -->
+    <div class="links">
+      <a class="link-item" href="#" target="_blank" rel="noopener">
+        <span class="emoji">🐙</span> <span data-i18n="linkGithub">GitHub</span>
+      </a>
+      <a class="link-item" href="#" target="_blank" rel="noopener">
+        <span class="emoji">🐦</span> <span data-i18n="linkTwitter">Twitter</span>
+      </a>
+      <a class="link-item" href="#" target="_blank" rel="noopener">
+        <span class="emoji">📝</span> <span data-i18n="linkBlog">Blog</span>
+      </a>
+      <a class="link-item" href="#" target="_blank" rel="noopener">
+        <span class="emoji">📬</span> <span data-i18n="linkContact">Contact</span>
+      </a>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <span>© 2026 Matt</span>
+      <span>·</span>
+      <a href="#" aria-label="Home" data-i18n="footerHome">home</a>
+      <span>·</span>
+      <span data-i18n="footerNote">⚡ Lightweight · Responsive</span>
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      // ----- DOM elements -----
+      const body = document.body;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const langToggle = document.getElementById('langToggle');
+      const langLabel = document.getElementById('langLabel');
+
+      // Text elements for i18n
+      const nameHeading = document.getElementById('nameHeading');
+      const taglineText = document.getElementById('taglineText');
+      const quoteText = document.getElementById('quoteText');
+      const quoteSource = document.getElementById('quoteSource');
+      const badgeElements = {
+        badge1: document.querySelector('[data-i18n="badge1"]'),
+        badge2: document.querySelector('[data-i18n="badge2"]'),
+        badge3: document.querySelector('[data-i18n="badge3"]'),
+        badge4: document.querySelector('[data-i18n="badge4"]'),
+        badge5: document.querySelector('[data-i18n="badge5"]')
+      };
+      const linkGithub = document.querySelector('[data-i18n="linkGithub"]');
+      const linkTwitter = document.querySelector('[data-i18n="linkTwitter"]');
+      const linkBlog = document.querySelector('[data-i18n="linkBlog"]');
+      const linkContact = document.querySelector('[data-i18n="linkContact"]');
+      const footerHome = document.querySelector('[data-i18n="footerHome"]');
+      const footerNote = document.querySelector('[data-i18n="footerNote"]');
+
+      // ----- Theme management (default: dark) -----
+      // Check if localStorage has a theme preference
+      function getStoredTheme() {
+        try {
+          return localStorage.getItem('theme');
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function storeTheme(theme) {
+        try {
+          localStorage.setItem('theme', theme);
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          body.classList.add('dark');
+          themeIcon.textContent = '☀️';   // Sun indicates switch to light
+          themeToggle.setAttribute('aria-label', 'Switch to light mode');
+        } else {
+          body.classList.remove('dark');
+          themeIcon.textContent = '🌙';   // Moon indicates switch to dark
+          themeToggle.setAttribute('aria-label', 'Switch to dark mode');
+        }
+      }
+
+      // Initialize theme: default is dark, but respect stored preference or system
+      const storedTheme = getStoredTheme();
+      if (storedTheme === 'dark' || storedTheme === 'light') {
+        applyTheme(storedTheme);
+      } else {
+        // Default to dark as requested, even if system prefers light
+        // But also respect system if it's explicitly light? The requirement says default dark.
+        // We'll default to dark, but if system prefers light and no stored theme, we could still start dark.
+        // Since the requirement says "默认为英文的深色主题", we enforce dark by default.
+        applyTheme('dark');
+        // Optionally store this initial choice? Not necessary, but we can.
+        // We'll not store it so that if user later switches to light, it persists.
+        // For now, just set dark.
+      }
+
+      // Theme toggle click handler
+      themeToggle.addEventListener('click', function() {
+        const isDark = body.classList.contains('dark');
+        const newTheme = isDark ? 'light' : 'dark';
+        applyTheme(newTheme);
+        storeTheme(newTheme);
+      });
+
+      // ----- Language management (default: English) -----
+      let currentLang = 'en'; // 'en' or 'zh'
+
+      // Translation dictionary
+      const translations = {
+        en: {
+          nameHeading: 'Matt',
+          taglineText: 'Creative Developer · Digital Garden',
+          quoteText: '“Writing poetry with code, planting flowers in pixels.”',
+          quoteSource: '— My digital garden',
+          badge1: '⚡ Minimalism',
+          badge2: '🎨 Interaction',
+          badge3: '🌿 Open Source',
+          badge4: '📷 Photography',
+          badge5: '☕ Coffee',
+          linkGithub: 'GitHub',
+          linkTwitter: 'Twitter',
+          linkBlog: 'Blog',
+          linkContact: 'Contact',
+          footerHome: 'home',
+          footerNote: '⚡ Lightweight · Responsive',
+          langLabel: '中文' // Button shows "中文" when current language is English
+        },
+        zh: {
+          nameHeading: 'Matt',
+          taglineText: '创意开发者 · 数字花园',
+          quoteText: '“用代码写诗，在像素里种花。”',
+          quoteSource: '—— 我的数字花园',
+          badge1: '⚡ 极简主义',
+          badge2: '🎨 交互设计',
+          badge3: '🌿 开源',
+          badge4: '📷 摄影',
+          badge5: '☕ 咖啡',
+          linkGithub: 'GitHub',
+          linkTwitter: 'Twitter',
+          linkBlog: '博客',
+          linkContact: '联系',
+          footerHome: '首页',
+          footerNote: '⚡ 轻量 · 响应式',
+          langLabel: 'EN' // Button shows "EN" when current language is Chinese
+        }
+      };
+
+      // Function to update all text based on current language
+      function updateLanguage(lang) {
+        const t = translations[lang];
+        if (!t) return;
+
+        nameHeading.textContent = t.nameHeading;
+        taglineText.textContent = t.taglineText;
+        quoteText.textContent = t.quoteText;
+        quoteSource.textContent = t.quoteSource;
+
+        badgeElements.badge1.textContent = t.badge1;
+        badgeElements.badge2.textContent = t.badge2;
+        badgeElements.badge3.textContent = t.badge3;
+        badgeElements.badge4.textContent = t.badge4;
+        badgeElements.badge5.textContent = t.badge5;
+
+        linkGithub.textContent = t.linkGithub;
+        linkTwitter.textContent = t.linkTwitter;
+        linkBlog.textContent = t.linkBlog;
+        linkContact.textContent = t.linkContact;
+
+        footerHome.textContent = t.footerHome;
+        footerNote.textContent = t.footerNote;
+
+        // Update the language toggle button label
+        langLabel.textContent = t.langLabel;
+
+        // Update the html lang attribute
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+        // Update button aria-label
+        langToggle.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换为中文');
+      }
+
+      // Initialize with English (default)
+      updateLanguage('en');
+
+      // Language toggle click handler
+      langToggle.addEventListener('click', function() {
+        currentLang = currentLang === 'en' ? 'zh' : 'en';
+        updateLanguage(currentLang);
+      });
+
+      // Optional: Listen to system theme changes (only if no stored theme)
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      mediaQuery.addEventListener('change', function(e) {
+        // Only follow system if user has not manually set a theme
+        if (!getStoredTheme()) {
+          // But we default to dark anyway, so we can ignore or adjust
+          // Since requirement says default dark, we could either ignore or adjust.
+          // For consistency, we'll ignore system changes to keep default dark unless user sets.
+          // Actually, if no stored theme and system changes, we could apply system preference.
+          // But since we default dark, we might not want to override.
+          // Let's do nothing to preserve default dark. Or if we want to be nice:
+          // applyTheme(e.matches ? 'dark' : 'light');
+          // But then default dark wouldn't hold if system is light. So we skip.
+        }
+      });
+
+      // Small click feedback for theme toggle
+      themeToggle.addEventListener('mousedown', function() {
+        themeToggle.style.transform = 'scale(0.92)';
+      });
+      themeToggle.addEventListener('mouseup', function() {
+        themeToggle.style.transform = '';
+      });
+      themeToggle.addEventListener('mouseleave', function() {
+        themeToggle.style.transform = '';
+      });
+
+      // Same for lang toggle
+      langToggle.addEventListener('mousedown', function() {
+        langToggle.style.transform = 'scale(0.92)';
+      });
+      langToggle.addEventListener('mouseup', function() {
+        langToggle.style.transform = '';
+      });
+      langToggle.addEventListener('mouseleave', function() {
+        langToggle.style.transform = '';
+      });
+
+    })();
+  </script>
+</body>
+</html>
